@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Órbita — Boletim Semanal de Astronomia e Astrofísica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Canvas para o campo estelar sutil -->
+    <canvas id="starfield"></canvas>
+
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <span class="logo-dot"></span> ÓRBITA
+            </a>
+            <nav class="nav-links">
+                <a href="#sobre">O que enviamos</a>
+                <a href="#edicao-exemplo">Edição anterior</a>
+                <a href="#assinar" class="btn-nav">Assinar</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Seção Principal (Hero) -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <div class="badge">EDIÇÃO #142 DISPONÍVEL • GRATUITO</div>
+                    <h1>O cosmos explicado sem ruído, direto na sua caixa de entrada.</h1>
+                    <p class="subtitle">
+                        Toda terça-feira às 06h00, sintetizamos as descobertas do James Webb, missões espaciais e eventos celestes visíveis do hemisfério sul em uma leitura de 5 minutos.
+                    </p>
+
+                    <form id="newsletter-form" class="subscribe-form" novalidate>
+                        <div class="input-group">
+                            <input 
+                                type="email" 
+                                id="email-input" 
+                                placeholder="seu.email@dominio.com" 
+                                required 
+                                aria-label="Seu endereço de e-mail"
+                            >
+                            <button type="submit" id="submit-btn">Receber edições</button>
+                        </div>
+                        <p id="form-feedback" class="feedback-msg" aria-live="polite"></p>
+                    </form>
+
+                    <div class="social-proof">
+                        <span>Junte-se a <strong>18.400+</strong> entusiastas, pesquisadores e observadores do céu. Sem spam.</span>
+                    </div>
+                </div>
+
+                <!-- Elemento visual orbital minimalista -->
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="orbit-system">
+                        <div class="planet-core"></div>
+                        <div class="orbit-ring ring-1"><span class="satellite"></span></div>
+                        <div class="orbit-ring ring-2"><span class="satellite sat-2"></span></div>
+                        <div class="orbit-ring ring-3"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Pilares de Conteúdo -->
+        <section id="sobre" class="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Curadoria rigorosa do espaço profundo</h2>
+                    <p>Filtramos centenas de preprints do arXiv e comunicados de agências espaciais para entregar apenas o que importa.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <article class="card">
+                        <span class="card-index">01</span>
+                        <h3>Astrofísica & Cosmologia</h3>
+                        <p>Tradução clara de artigos científicos recentes sobre exoplanetas, matéria escura, ondas gravitacionais e evolução estelar.</p>
+                    </article>
+
+                    <article class="card">
+                        <span class="card-index">02</span>
+                        <h3>Efemérides & Observação</h3>
+                        <p>Guia prático semanal com fases da Lua, conjunções planetárias, chuvas de meteoros e passagens da ISS na sua latitude.</p>
+                    </article>
+
+                    <article class="card">
+                        <span class="card-index">03</span>
+                        <h3>Engenharia Aeroespacial</h3>
+                        <p>Acompanhamento técnico de lançamentos, sondas interplanetárias e novos instrumentos ópticos em desenvolvimento.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prévia de uma Edição -->
+        <section id="edicao-exemplo" class="preview-section">
+            <div class="container">
+                <div class="preview-box">
+                    <div class="preview-header">
+                        <div class="window-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span class="preview-meta">Prévia: Edição #141 — Atmosferas de Sub-Netunos</span>
+                    </div>
+                    <div class="preview-body">
+                        <span class="tag">DESTAQUE DA SEMANA</span>
+                        <h3>O que o espectro infravermelho de K2-18b realmente revela</h3>
+                        <p>
+                            Novas análises espectroscópicas realizadas pelo instrumento NIRSpec trouxeram dados mais precisos sobre a abundância de metano e dióxido de carbono na alta atmosfera deste exoplaneta localizado a 124 anos-luz na constelação de Leão.
+                        </p>
+                        <p>
+                            Diferente das manchetes sensacionalistas, os modelos atmosféricos atuais apontam para três cenários distintos de composição interna — incluindo um oceano supercrítico sob uma densa camada de hidrogênio...
+                        </p>
+                        <div class="preview-footer">
+                            <span>Tempo de leitura: 4 min 30s</span>
+                            <a href="#assinar" class="read-more-link">Assine para ler na íntegra &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chamada Final -->
+        <section id="assinar" class="cta-bottom">
+            <div class="container cta-box">
+                <h2>Comece sua terça-feira olhando para cima.</h2>
+                <p>Cancele a inscrição com um clique a qualquer momento.</p>
+                <form id="newsletter-form-bottom" class="subscribe-form centered-form" novalidate>
+                    <div class="input-group">
+                        <input 
+                            type="email" 
+                            id="email-input-bottom" 
+                            placeholder="seu.email@dominio.com" 
+                            required
+                            aria-label="Seu endereço de e-mail"
+                        >
+                        <button type="submit">Inscrever-se</button>
+                    </div>
+                    <p id="form-feedback-bottom" class="feedback-msg" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <span class="logo">ÓRBITA</span>
+                <p>Divulgação científica independente sobre astronomia.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">Arquivo de edições</a>
+                <a href="#">Privacidade</a>
+                <a href="#">Contato</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
