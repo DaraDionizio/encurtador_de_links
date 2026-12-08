@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscrição Confirmada — Órbita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #04060b;
+            --bg-surface: rgba(11, 16, 29, 0.78);
+            --bg-elevated: rgba(18, 25, 44, 0.9);
+            --border-subtle: rgba(148, 163, 184, 0.16);
+            --border-highlight: rgba(129, 140, 248, 0.38);
+
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+
+            --accent-indigo: #818cf8;
+            --accent-cyan: #38bdf8;
+            --accent-gold: #fbbf24;
+            --success-color: #34d399;
+
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #cosmos-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Cabeçalho minimalista */
+        .topbar {
+            position: relative;
+            z-index: 2;
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: 0.18em;
+            background: linear-gradient(90deg, #ffffff 0%, #bae6fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--accent-gold), #d97706);
+            box-shadow: 0 0 12px var(--accent-gold);
+        }
+
+        .telemetry-tag {
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            color: var(--text-muted);
+        }
+
+        /* Cartão Principal de Confirmação */
+        .confirmation-wrapper {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .confirmation-card {
+            width: 100%;
+            max-width: 580px;
+            background: var(--bg-surface);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-highlight);
+            border-radius: 16px;
+            padding: 44px 40px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(99, 102, 241, 0.12);
+            text-align: center;
+            animation: cardEntrance 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(22px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Animação Orbital de Sinal Confirmado */
+        .signal-emblem {
+            position: relative;
+            width: 84px;
+            height: 84px;
+            margin: 0 auto 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .signal-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            animation: pulseWave 3s ease-out infinite;
+        }
+
+        .signal-ring:nth-child(2) {
+            animation-delay: 1.5s;
+        }
+
+        @keyframes pulseWave {
+            0% {
+                transform: scale(0.75);
+                opacity: 0.85;
+            }
+            100% {
+                transform: scale(1.45);
+                opacity: 0;
+            }
+        }
+
+        .signal-core {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(52, 211, 153, 0.18), rgba(56, 189, 248, 0.18));
+            border: 1px solid rgba(52, 211, 153, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--success-color);
+            box-shadow: 0 0 24px rgba(52, 211, 153, 0.25);
+        }
+
+        .status-badge {
+            display: inline-block;
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            color: var(--accent-gold);
+            background: rgba(251, 191, 36, 0.08);
+            border: 1px solid rgba(251, 191, 36, 0.28);
+            padding: 5px 14px;
+            border-radius: 99px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 14px;
+            background: linear-gradient(125deg, #ffffff 15%, #bae6fd 55%, #fde68a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .lead-text {
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            margin-bottom: 24px;
+        }
+
+        .email-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(4, 6, 11, 0.65);
+            border: 1px solid var(--border-subtle);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            color: var(--accent-cyan);
+            margin-bottom: 28px;
+        }
+
+        /* Bloco Interativo de Preferência de Conteúdo */
+        .preferences-box {
+            text-align: left;
+            background: rgba(4, 6, 11, 0.45);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 28px;
+        }
+
+        .preferences-title {
+            font-family: var(--font-display);
+            font-size: 0.82rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pref-saved {
+            font-size: 0.75rem;
+            color: var(--success-color);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        .pref-saved.visible {
+            opacity: 1;
+        }
+
+        .topic-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip {
+            background: rgba(148, 163, 184, 0.08);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            padding: 7px 13px;
+            border-radius: 99px;
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .chip:hover {
+            border-color: var(--accent-indigo);
+            color: var(--text-primary);
+        }
+
+        .chip.active {
+            background: rgba(56, 189, 248, 0.16);
+            border-color: var(--accent-cyan);
+            color: #ffffff;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Próxima Edição / Contagem Regressiva */
+        .next-dispatch {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px;
+            background: rgba(99, 102, 241, 0.08);
+            border: 1px solid rgba(129, 140, 248, 0.25);
+            border-radius: 8px;
+            margin-bottom: 28px;
+            font-size: 0.85rem;
+        }
+
+        .next-dispatch span:first-child {
+            color: var(--text-secondary);
+        }
+
+        .countdown-value {
+            font-family: var(--font-display);
+            font-weight: 700;
+            color: var(--accent-gold);
+            letter-spacing: 0.04em;
+        }
+
+        /* Ações */
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1 0%, #38bdf8 100%);
+            color: #04060b;
+            text-decoration: none;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 12px 24px;
+            border-radius: 8px;
+            transition: filter 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.1);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--border-highlight);
+            color: var(--text-secondary);
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-primary);
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .footer-note {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 560px) {
+            .confirmation-card {
+                padding: 32px 22px;
+            }
+
+            .next-dispatch,
+            .actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="cosmos-canvas"></canvas>
+
+    <header class="topbar">
+        <a href="index.html" class="logo">
+            <span class="logo-dot"></span> ÓRBITA
+        </a>
+        <span class="telemetry-tag">SINAL ESTABELECIDO • EDIÇÃO #142</span>
+    </header>
+
+    <main class="confirmation-wrapper">
+        <section class="confirmation-card" aria-labelledby="confirm-title">
+            <div class="signal-emblem" aria-hidden="true">
+                <div class="signal-ring"></div>
+                <div class="signal-ring"></div>
+                <div class="signal-core">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="status-badge">TELEMETRIA CONFIRMADA</div>
+            <h1 id="confirm-title">Bem-vindo a bordo da Órbita.</h1>
+            <p class="lead-text">
+                Sua inscrição foi registrada com sucesso. Enviamos a edição de boas-vindas com o mapa celeste deste mês para:
+            </p>
+
+            <div class="email-pill" id="subscriber-email">
+                <span>✦</span>
+                <span id="email-display">explorador@cosmos.com</span>
+            </div>
+
+            <!-- Interatividade: Personalização rápida de interesses -->
+            <div class="preferences-box">
+                <div class="preferences-title">
+                    <span>Calibre seus tópicos favoritos</span>
+                    <span class="pref-saved" id="pref-feedback">Preferências salvas ✓</span>
+                </div>
+                <div class="topic-chips" id="topic-chips">
+                    <button type="button" class="chip active" data-topic="exoplanetas">Exoplanetas & JWST</button>
+                    <button type="button" class="chip active" data-topic="observacao">Céu do Hemisfério Sul</button>
+                    <button type="button" class="chip" data-topic="cosmologia">Buracos Negros & Cosmologia</button>
+                    <button type="button" class="chip" data-topic="missoes">Missões & Foguetes</button>
+                </div>
+            </div>
+
+            <!-- Contagem regressiva dinâmica para a próxima terça-feira às 06h00 -->
+            <div class="next-dispatch">
+                <span>Próxima transmissão regular (Terça, 06h00):</span>
+                <span class="countdown-value" id="countdown">--d --h --m --s</span>
+            </div>
+
+            <div class="actions">
+                <a href="index.html" class="btn-primary">Voltar para a página inicial</a>
+                <button type="button" class="btn-secondary" id="trigger-meteor">Lançar meteoro ☄</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-note">
+        Não recebeu o e-mail? Verifique sua caixa de promoções ou spam e marque <strong>boletim@orbita.space</strong> como confiável.
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSubscriberEmail();
+            setupTopicPreferences();
+            startNextTuesdayCountdown();
+            initInteractiveCosmos();
+        });
+
+        /**
+         * Captura o e-mail da URL (?email=...) caso venha do formulário da landing page
+         */
+        function loadSubscriberEmail() {
+            const params = new URLSearchParams(window.location.search);
+            const email = params.get('email');
+            const display = document.getElementById('email-display');
+            if (email && display) {
+                display.textContent = email;
+            }
+        }
+
+        /**
+         * Permite ao usuário selecionar/alternar tópicos de interesse com feedback visual
+         */
+        function setupTopicPreferences() {
+            const chips = document.querySelectorAll('.chip');
+            const feedback = document.getElementById('pref-feedback');
+            let timeoutId;
+
+            chips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    chip.classList.toggle('active');
+                    feedback.classList.add('visible');
+                    clearTimeout(timeoutId);
+                    timeoutId = setTimeout(() => {
+                        feedback.classList.remove('visible');
+                    }, 1800);
+                });
+            });
+        }
+
+        /**
+         * Calcula a contagem regressiva real até a próxima terça-feira às 06:00
+         */
+        function startNextTuesdayCountdown() {
+            const countdownEl = document.getElementById('countdown');
+            if (!countdownEl) return;
+
+            function getNextTuesday6AM() {
+                const now = new Date();
+                const target = new Date(now);
+                const day = now.getDay(); // 0 = Domingo, 2 = Terça
+                let daysUntilTuesday = (2 - day + 7) % 7;
+
+                target.setDate(now.getDate() + daysUntilTuesday);
+                target.setHours(6, 0, 0, 0);
+
+                if (target <= now) {
+                    target.setDate(target.getDate() + 7);
+                }
+                return target;
+            }
+
+            const targetDate = getNextTuesday6AM();
+
+            function update() {
+                const now = new Date();
+                const diff = targetDate - now;
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / (1000 * 60)) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                countdownEl.textContent = `${days}d ${String(hours).padStart(2, '0')}h ${String(minutes).padStart(2, '0')}m ${String(seconds).padStart(2, '0')}s`;
+            }
+
+            update();
+            setInterval(update, 1000);
+        }
+
+        /**
+         * Renderiza céu estrelado com paralaxe sutil ao mover o mouse e estrelas cadentes interativas
+         */
+        function initInteractiveCosmos() {
+            const canvas = document.getElementById('cosmos-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            let stars = [];
+            let meteors = [];
+            let mouseX = 0;
+            let mouseY = 0;
+
+            const colors = ['248, 250, 252', '186, 230, 253', '253, 230, 138', '199, 210, 254'];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                createStars();
+            }
+
+            function createStars() {
+                stars = [];
+                const count = 170;
+                for (let i = 0; i < count; i++) {
+                    const depth = Math.random() * 0.8 + 0.2;
+                    stars.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        r: depth * 1.5,
+                        depth,
+                        alpha: Math.random() * 0.6 + 0.25,
+                        speed: (Math.random() * 0.008) + 0.002,
+                        dir: Math.random() > 0.5 ? 1 : -1,
+                        color: colors[Math.floor(Math.random() * colors.length)]
+                    });
+                }
+            }
+
+            function spawnMeteor() {
+                meteors.push({
+                    x: Math.random() * canvas.width * 0.8 + canvas.width * 0.1,
+                    y: Math.random() * canvas.height * 0.3,
+                    vx: -(Math.random() * 7 + 8),
+                    vy: Math.random() * 4 + 4,
+                    length: Math.random() * 90 + 70,
+                    alpha: 1
+                });
+            }
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX - window.innerWidth / 2) * 0.025;
+                mouseY = (e.clientY - window.innerHeight / 2) * 0.025;
+            });
+
+            const meteorBtn = document.getElementById('trigger-meteor');
+            if (meteorBtn) {
+                meteorBtn.addEventListener('click', spawnMeteor);
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Nebulosa central suave atrás do card
+                const glow = ctx.createRadialGradient(
+                    canvas.width / 2, canvas.height / 2, 20,
+                    canvas.width / 2, canvas.height / 2, Math.max(canvas.width, canvas.height) * 0.45
+                );
+                glow.addColorStop(0, 'rgba(99, 102, 241, 0.12)');
+                glow.addColorStop(0.5, 'rgba(56, 189, 248, 0.04)');
+                glow.addColorStop(1, 'rgba(4, 6, 11, 0)');
+                ctx.fillStyle = glow;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Estrelas com paralaxe leve
+                stars.forEach(s => {
+                    s.alpha += s.speed * s.dir;
+                    if (s.alpha >= 0.9 || s.alpha <= 0.2) s.dir *= -1;
+
+                    const px = s.x - mouseX * s.depth;
+                    const py = s.y - mouseY * s.depth;
+
+                    ctx.beginPath();
+                    ctx.arc(px, py, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${s.color}, ${s.alpha})`;
+                    ctx.fill();
+                });
+
+                // Meteoro ocasional automático
+                if (Math.random() < 0.004 && meteors.length < 2) {
+                    spawnMeteor();
+                }
+
+                // Renderiza meteoros
+                for (let i = meteors.length - 1; i >= 0; i--) {
+                    const m = meteors[i];
+                    const tailX = m.x - m.vx * (m.length / 10);
+                    const tailY = m.y - m.vy * (m.length / 10);
+
+                    const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+                    grad.addColorStop(0, `rgba(224, 242, 254, ${m.alpha})`);
+                    grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(m.x, m.y);
+                    ctx.lineTo(tailX, tailY);
+                    ctx.stroke();
+
+                    m.x += m.vx;
+                    m.y += m.vy;
+                    m.alpha -= 0.016;
+
+                    if (m.alpha <= 0) {
+                        meteors.splice(i, 1);
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            spawnMeteor(); // Meteoro inicial de boas-vindas
+            animate();
+        }
+    </script>
+</body>
+</html>
